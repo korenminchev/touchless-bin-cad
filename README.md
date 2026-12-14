@@ -105,6 +105,42 @@ If you'll change a part many times (for example rail lengths for different bins)
 
 The manual (`archive/bonded-dock/Bonded-dock-assembly-manual.pdf`) has the full print and assembly notes.
 
+## Screws
+
+Every screw below is a socket-head cap screw (DIN 912) from the lab's screw box. Each length was checked against the depth of its hole in the CAD.
+
+| Where | Qty | Screw | Goes into |
+|---|---|---|---|
+| Receiver to chassis | 4 | M3 × 8 | heat-set inserts in the chassis; reaches 4.8 mm into the 5 mm insert. The heads stay 8 mm clear of the backplate along the whole slide |
+| Bobbin on the motor shaft | 1 | M3 × 6 | Ø2.5 hole in the hub (tap it M3). The tip grips the shaft; the head sits in a notch in the flange and turns 0.95 mm clear of the motor bracket |
+| Motor to its bracket | 4 | M3 × 6 | the motor's own threads, 3.2 mm deep. Reach them with a 2.5 mm hex key through the side ports |
+| Mast clamp | 2 | M3 × 8 | Ø2.7 holes; the tip passes on into the mast's slot |
+| Rail locks | 2 | M3 × 8 | Ø2.5 holes (tap them M3); the tip presses on the slider. It has no nylon tip, so tighten gently |
+| Battery door | 1 | M3 × 8 | Ø2.5 hole in the service cover; stops 0.2 mm short of the bottom |
+| Service cover | 4 | M2 × 8 | Ø1.7 holes |
+| Arduino Uno | 3 + 1 | M3 × 8, and M3 × 4 in the one shallow post | Ø2.5 holes |
+| TMC2209 driver | 3 + 1 | M2 × 8, and M2 × 4 in the one shallow post | Ø1.7 holes |
+| 5 V regulator, current monitor | 2 + 2 | M2 × 8 | Ø1.7 holes |
+| PIR sensor | 2 | M2 × 8 | Ø1.7 holes in the pod |
+
+To fit these screws, `cad.py` changes two parts:
+
+- **Chassis:**
+  - The regulator and current-monitor holes are now Ø1.7 instead of Ø1.9. A Ø1.9 hole barely grips an M2 thread.
+  - The two shallow posts (one Uno hole, one driver hole) are now 3.4 mm deep instead of 2.4. Otherwise the shortest screws in the box (M3 × 4, M2 × 4) would hit the bottom before tightening.
+- **Bobbin:** rebuilt as parametric code, because the original needed a headless grub screw, which the box doesn't have. `bobbin(162, 7, 159.85, False)` reproduces the Onshape part exactly.
+  - The hub is thicker (Ø16), so an M3 × 6 bites 5.4 mm of plastic before reaching the shaft.
+  - The screw sits 1.15 mm further from the motor.
+  - The near flange has a notch for the screw head, but only above the cord, so it still keeps the cord on the drum.
+  - The cord drum is 6 mm wide instead of 8, room for 6.7 turns of cord; the design needs about 4.
+  - When fitting it, turn the bobbin by hand once before closing up: the screw head must not touch the bracket.
+
+Not in the box:
+
+- **Dock lock pin:** a Ø4 pin with a spring ball. An M4 × 22 from the box fits the holes as a plain drop-in pin, but nothing holds it in except gravity.
+- **Pulley axle:** a smooth Ø3 × 28 mm rod. An M3 × 30 with an M3 nut can stand in, since the holes already fit it, but the pulley then turns on the screw's thread.
+- **Heat-set inserts:** four M3 × 5 mm, for the receiver screws.
+
 ## Git: saving versions
 
 ```bash
