@@ -107,39 +107,52 @@ The manual (`archive/bonded-dock/Bonded-dock-assembly-manual.pdf`) has the full 
 
 ## Screws
 
-Every screw below is a socket-head cap screw (DIN 912) from the lab's screw box. Each length was checked against the depth of its hole in the CAD.
+Every screw is a socket-head cap screw (DIN 912) from the lab's screw box. All of them except the motor's go into brass heat-set inserts from the lab's insert kit:
 
-| Where | Qty | Screw | Goes into |
-|---|---|---|---|
-| Receiver to chassis | 4 | M3 × 8 | heat-set inserts in the chassis; reaches 4.8 mm into the 5 mm insert. The heads stay 8 mm clear of the backplate along the whole slide |
-| Bobbin on the motor shaft | 1 | M3 × 6 | Ø2.5 hole in the hub (tap it M3). The tip grips the shaft; the head sits in a notch in the flange and turns 0.95 mm clear of the motor bracket |
-| Motor to its bracket | 4 | M3 × 6 | the motor's own threads, 3.2 mm deep. Reach them with a 2.5 mm hex key through the side ports |
-| Mast clamp | 2 | M3 × 8 | Ø2.7 holes; the tip passes on into the mast's slot |
-| Rail locks | 2 | M3 × 8 | Ø2.5 holes (tap them M3); the tip presses on the slider. It has no nylon tip, so tighten gently |
-| Battery door | 1 | M3 × 8 | Ø2.5 hole in the service cover; stops 0.2 mm short of the bottom |
-| Service cover | 4 | M2 × 8 | Ø1.7 holes |
-| Arduino Uno | 3 + 1 | M3 × 8, and M3 × 4 in the one shallow post | Ø2.5 holes |
-| TMC2209 driver | 3 + 1 | M2 × 8, and M2 × 4 in the one shallow post | Ø1.7 holes |
-| 5 V regulator, current monitor | 2 + 2 | M2 × 8 | Ø1.7 holes |
-| PIR sensor | 2 | M2 × 8 | Ø1.7 holes in the pod |
+- **M2:** M2 × 4 × 3.2 inserts (4 mm long, Ø3.2) in Ø3.0 holes.
+- **M3:** M3 × 4 × 5 inserts (4 mm long, Ø5) in Ø4.6 holes.
 
-To fit these screws, `cad.py` changes two parts:
+Every insert hole is 4.5 mm deep: the insert plus 0.5 mm for the plastic it pushes ahead of it. One insert length per size fits every spot, so they can't be mixed up. The 5 mm inserts don't fit the bobbin hub, and the kit's M3 inserts with a Ø4.2 body need a smaller hole than Ø4.6.
 
-- **Chassis:**
-  - The regulator and current-monitor holes are now Ø1.7 instead of Ø1.9. A Ø1.9 hole barely grips an M2 thread.
-  - The two shallow posts (one Uno hole, one driver hole) are now 3.4 mm deep instead of 2.4. Otherwise the shortest screws in the box (M3 × 4, M2 × 4) would hit the bottom before tightening.
+| Where | Qty | Screw | Insert sits in | Notes |
+|---|---|---|---|---|
+| Receiver to chassis | 4 | M3 × 8 | chassis back face | The tip ends 4.8 mm down, in the old Ø4.0 hole under the insert. The heads stay 8 mm clear of the backplate along the whole slide |
+| Arduino Uno | 4 | M3 × 5 | chassis posts | |
+| TMC2209 driver | 4 | M2 × 5 | chassis posts | |
+| 5 V regulator, current monitor | 2 + 2 | M2 × 5 | chassis posts | |
+| Service cover | 4 | M2 × 6 | chassis | |
+| Mast clamp | 2 | M3 × 10 | new pad on the clamp | The tip goes on into the mast's slot, as before |
+| Rail locks | 2 | M3 × 8 | sleeve bosses | The screw goes on through and presses the slider. It has no nylon tip, so tighten gently |
+| Battery door | 1 | M3 × 8 | service-cover boss | |
+| PIR sensor | 2 | M2 × 5 | pod posts | |
+| Bobbin on the motor shaft | 1 | M3 × 8 | hub | Works as a set screw: the tip presses the shaft and the head stands about 1 mm off the hub, 1 mm clear of the motor bracket as it turns |
+| Motor to its bracket | 4 | M3 × 6 | none | The motor's own threads, 3.2 mm deep. Reach them with a 2.5 mm hex key through the side ports |
+
+In all: 14 M2 inserts, 14 M3 inserts, and screws M2 × 5 (10), M2 × 6 (4), M3 × 5 (4), M3 × 6 (4), M3 × 8 (8), M3 × 10 (2).
+
+The board screws assume 1.6 mm thick boards. Then a × 5 screw ends 3.4 mm down, inside the insert. A longer one would hit the bottom of the hole.
+
+Press each insert in from the face the screw comes from, until it is flush.
+
+To fit the inserts, `cad.py` changes six parts:
+
+- **Chassis:** every screw hole is now an insert hole. The mast clamp's wall was only 3.85 mm thick, so it gets a 2 mm pad on the outside for the inserts.
+- **PIR pod:** the two board posts grow from Ø4.6 to Ø6, so the insert has 1.5 mm walls. Check that they clear the parts on the back of the PIR board.
+- **Service cover:** the battery-door boss.
+- **Side and front sleeves:** the rail-lock bosses.
 - **Bobbin:** rebuilt as parametric code, because the original needed a headless grub screw, which the box doesn't have. `bobbin(162, 7, 159.85, False)` reproduces the Onshape part exactly.
-  - The hub is thicker (Ø16), so an M3 × 6 bites 5.4 mm of plastic before reaching the shaft.
-  - The screw sits 1.15 mm further from the motor.
-  - The near flange has a notch for the screw head, but only above the cord, so it still keeps the cord on the drum.
-  - The cord drum is 6 mm wide instead of 8, room for 6.7 turns of cord; the design needs about 4.
+  - The hub is Ø19, so an M3 insert fits in it, aimed at the shaft.
+  - The screw sits 1.2 mm further from the motor, so the head clears the bracket.
+  - The near flange has a small notch in its rim for the screw head.
+  - The cord drum is 5.8 mm wide instead of 8, room for 6.4 turns of cord; the design needs about 4.
   - When fitting it, turn the bobbin by hand once before closing up: the screw head must not touch the bracket.
+
+Two spots have only 0.8 mm of plastic around the insert: the Arduino Uno posts, and the bobbin hub on the motor side. Press those slowly with the iron and stop if the wall bulges. Making the Uno posts wider would first need checking against the solder joints under the Uno, so they keep their original size.
 
 Not in the box:
 
 - **Dock lock pin:** a Ø4 pin with a spring ball. An M4 × 22 from the box fits the holes as a plain drop-in pin, but nothing holds it in except gravity.
 - **Pulley axle:** a smooth Ø3 × 28 mm rod. An M3 × 30 with an M3 nut can stand in, since the holes already fit it, but the pulley then turns on the screw's thread.
-- **Heat-set inserts:** four M3 × 5 mm, for the receiver screws.
 
 ## Git: saving versions
 
