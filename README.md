@@ -5,7 +5,7 @@ The 18 PETG parts of the **bonded-dock revision**, as code you can view, edit an
 ```
 cad.py         the whole project: load parts, your edits, show, export
 step/          the 18 parts exactly as exported from Onshape (never edited)
-stl/           generated print files (not in Git, recreate any time)
+stl/           print files exported from the code (re-export and commit them after every edit)
 archive/       everything from before (Onshape exports, manuals, old STLs); not in Git
 ```
 
