@@ -2,6 +2,40 @@
 
 The 18 PETG parts of the **bonded-dock revision**, as code you can view, edit and export for 3D printing.
 
+## This branch: the lid-triangle version
+
+On `main`, a tall mast lifts the cord and the cord hangs down to an anchor on the lid. On this branch (`lid-triangle`), a 40 mm triangle is bonded on the lid instead. The cord runs almost level from a lowered pulley to the triangle's tip. Pulling the tip back opens the lid, and nothing sticks up high behind the bin.
+
+| Part | Change | How it's built |
+|---|---|---|
+| lid-triangle | new, replaces the lid anchor | parametric code |
+| mast | 49 mm shorter | parametric code. `mast(507)` reproduces the Onshape part exactly |
+| shroud | cord channel 49 mm shorter | parametric code. `shroud(507)` reproduces the Onshape part exactly |
+| pulley, cheek | same shape, 49 mm lower | Onshape STEP, moved down |
+
+The dimensions to play with are at the top of the edits section in `cad.py`:
+
+- `TRIANGLE_HEIGHT` (40): height of the eye above the lid.
+- `TRIANGLE_Y` (86): where the eye sits on the lid, 90 mm forward of the hinge, like the old anchor.
+- `TRIANGLE_BASE` (45): length of the footprint along the lid.
+- `CORD_RISE` (20): how much higher the cord leaves the pulley than the eye.
+
+The pulley height follows from these, and the mast, shroud, pulley and cheek all follow the pulley. Change a number, run `uv run cad.py show`, and they all move together.
+
+Checked on the reference 300 × 300 × 400 mm bin, with the manual's lid weight and balance point (0.45 kg, 150 mm forward of the hinge):
+
+- **Peak cord pull:** 11.2 N, against 10.2 N on `main`. The motor uses about 7 N·cm of its 45.
+- **Cord travel to open to 75°:** 96 mm, or 2.4 turns of the bobbin (2.7 on `main`).
+- **Clearance:** the triangle stays at least 14 mm from the pulley guard while the lid opens, up to 90°.
+- **Gaps:** the pulley group keeps the same gaps as the original.
+
+Check before printing:
+
+- **The glue joint.** The pull now acts 44 mm above the lid, so it tries to peel the triangle's plate off the lid from its front edge. The plate bonds over 21 × 45 mm, against 21 × 26 mm for the old anchor. Peel-test it like the manual says.
+- **The clevis.** It now trails backward from the eye instead of standing up from it.
+
+Switch versions with `git switch main` and `git switch lid-triangle`.
+
 ```
 cad.py         the whole project: load parts, your edits, show, export
 step/          the 18 parts exactly as exported from Onshape (never edited)
@@ -138,7 +172,7 @@ Commit after every edit you've checked. Then any experiment can be undone.
 | pir-pod | PIR pod | 03 | 97 |
 | front-dock | Front dock | 03 | 107 |
 | pir-adapter | PIR adapter | 03 | 106 |
-| lid-anchor | Lid anchor | 03 | 45 |
+| lid-triangle | (new on this branch, replaces the lid anchor) | – | – |
 
 ## Setting up on another computer
 
