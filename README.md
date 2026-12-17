@@ -4,6 +4,7 @@ The 18 PETG parts of the **bonded-dock revision**, as code you can view, edit an
 
 ```
 cad.py         the whole project: load parts, your edits, show, export
+fit_test.py    a test print for screw holes and sliding fits (print it first)
 step/          the 18 parts exactly as exported from Onshape (never edited)
 stl/           print files exported from the code (re-export and commit them after every edit)
 archive/       everything from before (Onshape exports, manuals, old STLs); not in Git
@@ -91,6 +92,49 @@ Open Claude Code in this folder and describe the change in physical terms:
 Claude edits `cad.py` and checks the result with numbers. You run `show`, look, and ask follow-ups. To learn, ask it to explain any line you don't understand, then try the next small change yourself.
 
 If you'll change a part many times (for example rail lengths for different bins), ask Claude to **rebuild that part parametrically**: code with named dimensions like `length = 182`. The original FeatureScript in `archive/bonded-dock/*.fs` holds the design intent and dimensions. Rebuild only the parts that need it.
+
+## Fit test (print this first)
+
+Printers make holes a little small and outer walls a little big. Before the long prints, print one plate that checks every insert hole, screw hole and sliding fit in the design:
+
+```bash
+uv run fit_test.py show      # look at it
+uv run fit_test.py export    # → stl/fit-test.stl
+```
+
+It contains:
+
+| Piece | What it tests | Gap in CAD |
+|---|---|---|
+| hole gauge | every hole size in the design (rows), at CAD size, +0.1 and +0.2 mm (columns) | – |
+| rail sleeve + rail slider | 25 mm of the real side rail | 0.30 mm |
+| mast clamp + mast | the real chassis clamp and mast section | **0.15 mm (tightest fit)** |
+| dock key + dock socket | one real dovetail from the backplate and receiver | 0.30 mm |
+
+The real-part pieces are cut from the parts as `cad.py` builds them, so the mast clamp piece has its new insert pad. They lie in the same orientation their full parts print in.
+
+**Printing it:** same PETG profile as below. Add a brim (the mast clamp is a tall, thin wall) and keep supports out of the gauge holes, rail bore and dovetail track.
+
+**Reading the hole gauge.** In each row, find the column where the hardware fits the way it should:
+
+| Row | Hardware | Good fit |
+|---|---|---|
+| 2.7 | M2 screw (service cover) | drops through freely |
+| 3.0 | M2 heat-set insert | sits in the mouth without falling in, and the iron presses it in without bulging the wall |
+| 3.3 | M3 screw | drops through freely |
+| 3.4 | M3 screw past an insert | turns freely |
+| 4.6 | M3 heat-set insert, Ø4 lock pin | insert: as for 3.0. Pin: slides through freely, little wobble |
+| 5.3 | Ø5 motor shaft | slides on, the bobbin's set screw does the holding |
+
+- **Every row is best at +0.1 (or +0.2):** your printer makes holes small. In Bambu Studio set *Process → Quality → X-Y hole compensation* to **half** that value (0.05 or 0.1). It moves each wall, so the diameter grows by twice the setting. Re-print the gauge to confirm.
+- **Only one or two rows are off:** ask Claude to change just those holes in `cad.py`.
+- The gauge holes print vertically. A hole lying sideways in a real part sags at the top and prints a bit smaller, so drill those to size.
+
+**The sliding pairs:**
+
+- **Rail:** the slider should slide through the sleeve by hand with no binding and little play.
+- **Mast:** it should slide into the clamp. If it binds, ask Claude to make the mast 0.15 mm thinner. That gives it 0.3 mm like the other fits, and the mast is cheaper to reprint than the chassis.
+- **Dock:** set the key into the open end of the socket and slide it to the stop. It must not pull straight off. Slid back, it must lift out freely.
 
 ## Printing
 
